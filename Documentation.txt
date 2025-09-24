@@ -1,0 +1,92 @@
+
+# Documentation: Running the Recipe FastAPI Application
+
+This document provides step-by-step instructions to set up and run the FastAPI application.
+
+## 1. Requirements
+
+- Python 3.10 or later
+- pip (Python package manager)
+- Virtual environment (recommended)
+
+## 2. Project Structure
+
+The main file provided:
+- `main.py` : Contains the FastAPI server code.
+
+Referenced files (make sure they exist in your project):
+- `backend/model.py` : Contains the `generate_recipe` function.
+
+## 3. Installation Steps
+
+1. **Clone or download the project folder**  
+   Place `main.py` and the `backend` folder in the same directory.
+
+2. **Navigate to the project directory**  
+   ```bash
+   cd project_directory
+   ```
+
+3. **Create and activate a virtual environment**  
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # On Linux/Mac
+   venv\Scripts\activate    # On Windows
+   ```
+
+4. **Install required dependencies**  
+   Create a `requirements.txt` file if not available. Minimal dependencies:  
+   ```txt
+   fastapi
+   uvicorn
+   pydantic
+   ```
+
+   Install them with:  
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## 4. Running the Application
+
+Run the FastAPI app using **uvicorn**:
+
+```bash
+uvicorn main:app --reload
+```
+
+- `main` → refers to the filename `main.py`
+- `app` → refers to the FastAPI instance inside `main.py`
+- `--reload` → enables auto-reloading on code changes
+
+## 5. Accessing the API
+
+Once the server is running, open in your browser or use a tool like Postman:
+
+- API Root: `http://127.0.0.1:8000`
+- Swagger Docs: `http://127.0.0.1:8000/docs`
+- ReDoc Docs: `http://127.0.0.1:8000/redoc`
+
+### Example API Request
+
+**Endpoint:** `POST /ask`  
+**Request Body (JSON):**
+```json
+{
+  "ingredients": "tomato, potato, onion"
+}
+```
+
+**Response (JSON):**
+```json
+{
+  "recipe": "Your recipe text will be generated here."
+}
+```
+
+---
+## 6. Notes
+
+- Ensure that the function `generate_recipe` inside `backend/model.py` is implemented correctly, as it generates the recipe text.
+- The `.pyc` file (`main.cpython-310.pyc`) is a compiled Python bytecode file. You do not need it to run the application; you only need the `.py` source files.
+

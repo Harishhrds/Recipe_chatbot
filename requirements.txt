@@ -1,0 +1,10 @@
+transformers
+datasets
+torch
+accelerate
+peft           # for LoRA fine-tuning
+fastapi
+uvicorn
+streamlit
+pandas
+tf-keras
